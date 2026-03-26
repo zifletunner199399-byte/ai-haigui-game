@@ -1,0 +1,15 @@
+# Render Blueprint 示例：仅部署后端 API（前端在 Vercel）
+# 使用：Render Dashboard → New Blueprint → 粘贴本文件内容，或连接 Git 后选此文件
+# 部署前在 Render 面板为 Web Service 手动添加环境变量：
+#   DEEPSEEK_API_KEY、FRONTEND_ORIGIN、（可选）CORS_ALLOW_VERCEL=true
+#
+# 前端 Vercel 环境变量 VITE_API_URL 填 Render 给出的服务 URL（无尾斜杠）
+
+services:
+  - type: web
+    name: ai-haigui-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health

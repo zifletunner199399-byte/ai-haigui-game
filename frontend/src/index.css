@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-900 text-amber-400;
+  }
+
+  #root {
+    @apply min-h-dvh;
+  }
+}
+
+@layer utilities {
+  @keyframes revealFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes revealGlowSweep {
+    0% {
+      background-position: -120% 0;
+      opacity: 0.15;
+    }
+    40% {
+      opacity: 0.35;
+    }
+    100% {
+      background-position: 120% 0;
+      opacity: 0.15;
+    }
+  }
+
+  .reveal-enter {
+    animation: revealFadeUp 520ms ease-out both;
+  }
+
+  .reveal-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reveal-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(251, 191, 36, 0.15),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: revealGlowSweep 1200ms ease-out both;
+    pointer-events: none;
+  }
+
+  @keyframes ux-msg-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ux-msg-in {
+    animation: ux-msg-in 0.38s ease-out both;
+  }
+
+  @keyframes ux-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ux-card-in {
+    animation: ux-card-in 0.45s ease-out both;
+  }
+
+  @keyframes ux-empty-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.12);
+    }
+    50% {
+      box-shadow: 0 0 24px 2px rgba(251, 191, 36, 0.08);
+    }
+  }
+
+  .ux-empty-icon {
+    animation: ux-empty-glow 2.8s ease-in-out infinite;
+  }
+
+  .ux-error-enter {
+    animation: ux-msg-in 0.35s ease-out both;
+  }
+
+  @keyframes ux-page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ux-page-enter {
+    animation: ux-page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes ux-load-slide {
+    0% {
+      transform: translateX(-60%);
+    }
+    100% {
+      transform: translateX(260%);
+    }
+  }
+
+  .ux-load-bar {
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(251, 191, 36, 0.95),
+      transparent
+    );
+    animation: ux-load-slide 1.05s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ux-page-enter,
+    .ux-msg-in,
+    .ux-card-in,
+    .ux-error-enter,
+    .reveal-enter {
+      animation: none !important;
+    }
+
+    .ux-load-bar {
+      animation: none !important;
+      transform: none;
+      width: 100%;
+      opacity: 0.6;
+    }
+  }
+}
+

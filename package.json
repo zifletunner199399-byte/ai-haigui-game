@@ -1,0 +1,16 @@
+{
+  "name": "ai-haigui-game",
+  "private": true,
+  "description": "AI海龟汤：根目录脚本会转发到 frontend / server",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "frontend:dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend",
+    "server": "npm start --prefix server",
+    "server:dev": "npm run dev --prefix server",
+    "build:prod": "npm run build --prefix frontend",
+    "start:prod": "npm run start --prefix server",
+    "verify:static": "node scripts/verify-static.mjs"
+  }
+}

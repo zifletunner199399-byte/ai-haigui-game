@@ -1,0 +1,22 @@
+# 依赖与构建
+node_modules/
+**/node_modules/
+frontend/dist/
+*.log
+npm-debug.log*
+.DS_Store
+
+# 环境变量（含密钥，切勿提交）
+.env
+.env.local
+.env.*.local
+server/.env
+frontend/.env
+# 允许示例文件
+!.env.example
+!**/.env.example
+
+# 编辑器
+.idea/
+.vscode/*
+!.vscode/extensions.json

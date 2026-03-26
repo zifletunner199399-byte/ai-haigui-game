@@ -1,0 +1,24 @@
+/**
+ * PM2 示例：在服务器上复制为 ecosystem.config.cjs 后按需修改路径与环境变量。
+ * 用法：pm2 start ecosystem.config.cjs && pm2 save
+ */
+module.exports = {
+  apps: [
+    {
+      name: 'ai-haigui-api',
+      cwd: '/var/www/ai-haigui/server',
+      script: 'server.js',
+      instances: 1,
+      exec_mode: 'fork',
+      env: {
+        NODE_ENV: 'production',
+        PORT: 3000,
+        STATIC_DIST: '',
+        FRONTEND_ORIGIN: 'https://www.example.com,https://example.com',
+      },
+      env_production: {
+        NODE_ENV: 'production',
+      },
+    },
+  ],
+}
